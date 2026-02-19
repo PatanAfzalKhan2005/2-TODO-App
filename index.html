@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Todo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-user-circle"></i> Welcome</h2>
+            <input type="text" id="usernameInput" placeholder="Enter your name" maxlength="20">
+            <button id="loginBtn" class="btn-primary">Get Started</button>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    <div id="loader" class="loader"><div class="spinner"></div></div>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-tasks"></i>
+            <h2>TaskFlow</h2>
+        </div>
+        <div class="user-profile">
+            <div class="avatar"><i class="fas fa-user"></i></div>
+            <span id="userName">User</span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" data-tab="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+            <li class="nav-item" data-tab="tasks"><i class="fas fa-list-check"></i> Tasks</li>
+            <li class="nav-item" data-tab="analytics"><i class="fas fa-chart-line"></i> Analytics</li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+        <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </nav>
+
+    <main class="main-content">
+        <div id="dashboardTab" class="tab-content active">
+            <header class="page-header">
+                <h1>Dashboard</h1>
+                <div class="header-actions">
+                    <span class="time" id="currentTime"></span>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #7EACB5, #44A194)"><i class="fas fa-tasks"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Tasks</span>
+                        <span class="stat-value" id="totalCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #44A194, #2d7a6e)"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Completed</span>
+                        <span class="stat-value" id="completedCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #EC8F8D, #e06866)"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Pending</span>
+                        <span class="stat-value" id="pendingCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #7EACB5, #EC8F8D)"><i class="fas fa-percentage"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Progress</span>
+                        <span class="stat-value" id="progressPercent">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-add-card">
+                <h3><i class="fas fa-plus-circle"></i> Quick Add Task</h3>
+                <form class="todo-form" id="todoForm">
+                    <input type="text" id="todoInput" placeholder="What needs to be done?" autocomplete="off" required>
+                    <input type="date" id="todoDate" class="date-input">
+                    <select id="todoPriority" class="priority-select">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <button type="submit" class="btn-add"><i class="fas fa-plus"></i> Add</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="tasksTab" class="tab-content">
+            <header class="page-header">
+                <h1>My Tasks</h1>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+            </header>
+
+            <div class="tasks-container">
+                <ul class="todo-list" id="todoList"></ul>
+            </div>
+
+            <button class="btn-clear" id="clearAll"><i class="fas fa-trash-alt"></i> Clear All</button>
+        </div>
+
+        <div id="analyticsTab" class="tab-content">
+            <header class="page-header">
+                <h1>Analytics</h1>
+            </header>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>Task Distribution</h3>
+                    <div class="priority-stats">
+                        <div class="priority-stat">
+                            <span class="priority-label"><i class="fas fa-circle" style="color: #44A194"></i> High Priority</span>
+                            <span class="priority-count" id="highCount">0</span>
+                        </div>
+                        <div class="priority-stat">
+                            <span class="priority-label"><i class="fas fa-circle" style="color: #7EACB5"></i> Medium Priority</span>
+                            <span class="priority-count" id="mediumCount">0</span>
+                        </div>
+                        <div class="priority-stat">
+                            <span class="priority-label"><i class="fas fa-circle" style="color: #EC8F8D"></i> Low Priority</span>
+                            <span class="priority-count" id="lowCount">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <h3>Completion Rate</h3>
+                    <div class="progress-ring">
+                        <svg width="150" height="150">
+                            <circle cx="75" cy="75" r="60" stroke="#e0e0e0" stroke-width="12" fill="none"/>
+                            <circle id="progressCircle" cx="75" cy="75" r="60" stroke="url(#gradient)" stroke-width="12" fill="none" stroke-dasharray="377" stroke-dashoffset="377" transform="rotate(-90 75 75)"/>
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#44A194"/>
+                                    <stop offset="100%" style="stop-color:#7EACB5"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="progress-text" id="progressText">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
